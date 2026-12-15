@@ -4,18 +4,6 @@ let selectedFile = null;
 let selectedMethod = "UPI";
 const panels = ["uploadPanel","settingsPanel","paymentPanel","completePanel"];
 const tabs = [...document.querySelectorAll(".step-tab")];
-const uploadQr = $("uploadQr");
-if (uploadQr && typeof window.qrcode === "function") {
-  const uploadUrl = new URL(window.location.href);
-  uploadUrl.search = "";
-  uploadUrl.hash = "";
-  uploadQr.href = uploadUrl.href;
-  const qr = window.qrcode(0, "M");
-  qr.addData(uploadUrl.href);
-  qr.make();
-  uploadQr.innerHTML = qr.createSvgTag({ cellSize: 2, margin: 0, scalable: true });
-}
-
 function showStep(step) {
   currentStep = step;
   panels.forEach((id,i) => $(id).classList.toggle("active", i === step-1));
@@ -23,7 +11,6 @@ function showStep(step) {
     tab.classList.toggle("active", i === step-1);
     tab.classList.toggle("done", i < step-1);
   });
-  $("uploadQr").parentElement.classList.toggle("active", step === 1);
   $("stepIndicator").textContent = `STEP 0${step} / 04`;
   window.scrollTo({top: document.querySelector(".workspace").offsetTop - 15, behavior:"smooth"});
 }

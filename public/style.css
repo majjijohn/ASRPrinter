@@ -336,40 +336,6 @@ body {
   border-bottom: 1px solid var(--line);
 }
 
-.upload-step-option {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.upload-step-option.active {
-  border-bottom: 2px solid var(--green);
-  margin-bottom: -1px;
-}
-
-.upload-step-option.active .step-tab {
-  border-bottom: 0;
-}
-
-.upload-qr {
-  width: 38px;
-  height: 38px;
-  margin: 0 8px 10px 0;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #fff;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.upload-qr svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 .step-tab {
   background: none;
   border: 0;

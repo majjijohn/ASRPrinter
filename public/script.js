@@ -5,13 +5,6 @@ let selectedMethod = "UPI";
 const panels = ["uploadPanel","settingsPanel","paymentPanel","completePanel"];
 const tabs = [...document.querySelectorAll(".step-tab")];
 
-// The kiosk is the default view. Scanning its session QR opens the customer flow.
-const customerView = new URLSearchParams(window.location.search).has("customer");
-document.body.classList.add(customerView ? "customer-mode" : "machine-mode");
-$("viewLabel").textContent = customerView ? "Customer phone preview" : "Machine ready";
-$("viewSwitch").textContent = customerView ? "Back to machine view" : "Preview customer phone";
-$("viewSwitch").href = customerView ? window.location.pathname : `${window.location.pathname}?customer=1`;
-
 function showStep(step) {
   currentStep = step;
   panels.forEach((id,i) => $(id).classList.toggle("active", i === step-1));

@@ -15,34 +15,10 @@
     <a class="brand" href="#" aria-label="ASR Printer home">
       <span class="brand-mark">P</span><span>ASR <span class="brand-light">Printer</span></span>
     </a>
-    <div class="top-status"><span class="status-dot"></span><span id="viewLabel">Machine ready</span><a class="view-switch" id="viewSwitch" href="?customer=1">Preview customer phone</a></div>
+    <div class="top-status"><span class="status-dot"></span><span>Ready to print</span></div>
   </header>
 
   <main class="app-shell">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">SELF-SERVICE PRINTING</p>
-        <h1>Your documents.<br><span>Printed in minutes.</span></h1>
-        <p class="hero-sub">Scan the QR code with your phone to upload a document, choose print settings and pay. This kiosk will print your copy when the job is complete.</p>
-        <div class="hero-points"><span>✓ No app required</span><span>✓ Quick & easy</span><span>✓ Secure session</span></div>
-      </div>
-      <div class="machine-card">
-        <div class="machine-head"><span class="machine-light"></span><span>PRINT KIOSK · A01</span><span class="machine-menu">•••</span></div>
-        <div class="machine-screen">
-          <div class="screen-icon">▤</div>
-          <strong>Scan to start printing</strong>
-          <p>Use your phone camera to open the customer print page</p>
-          <div class="fake-qr" aria-label="Decorative QR code">
-            <span class="finder f1"></span><span class="finder f2"></span><span class="finder f3"></span>
-            <span class="qr-noise"></span>
-          </div>
-          <small>Demo session · A01-2847</small>
-        </div>
-        <div class="machine-slot"></div>
-        <div class="machine-foot">SMART PRINT ATM</div>
-      </div>
-    </section>
-
     <section class="workspace">
       <div class="section-heading">
         <div><p class="eyebrow">CUSTOMER PHONE · PRINT FROM YOUR PHONE</p><h2>Start your print job</h2></div>
@@ -99,6 +75,7 @@
   </main>
   <div class="toast" id="toast" role="status"></div>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="qrcode.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -106,19 +106,11 @@ body {
   padding: 42px 28px;
 }
 
-.machine-mode .workspace {
-  display: none;
-}
-
-.customer-mode .hero {
-  display: none;
-}
-
-.customer-mode .app-shell {
+.app-shell {
   max-width: 760px;
 }
 
-.customer-mode .workspace {
+.workspace {
   margin-top: 18px;
 }
 
@@ -224,6 +216,22 @@ body {
   font-size: 8px;
   color: #8a958e;
   margin-top: 9px;
+}
+
+.qr-code {
+  display: block;
+  width: 132px;
+  height: 132px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #d9e2dc;
+  border-radius: 10px;
+}
+
+.qr-code svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .fake-qr,
@@ -944,9 +952,10 @@ footer {
     padding: 22px 18px;
   }
 
-  .fake-qr {
-    width: 126px;
-    height: 126px;
+  .fake-qr,
+  .qr-code {
+    width: 146px;
+    height: 146px;
   }
 }
 
@@ -1121,13 +1130,7 @@ footer {
     padding: 7px 10px;
   }
 
-  .customer-mode .app-shell {
-    padding: 16px 12px;
-  }
 
-  .machine-mode .app-shell {
-    padding-top: 20px;
-  }
 
   .upload-zone {
     min-height: 185px;

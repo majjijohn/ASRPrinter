@@ -66,19 +66,44 @@ $("plusCopies").addEventListener("click",()=>{$("copies").value=Math.min(50,Numb
 ["copies","color","sides","paper"].forEach(id=>$(id).addEventListener("change",updatePrice));
 document.querySelectorAll("[data-back]").forEach(btn=>btn.addEventListener("click",()=>showStep(Number(btn.dataset.back))));
 tabs.forEach(tab=>tab.addEventListener("click",()=>{const step=Number(tab.dataset.step);if(step<currentStep)showStep(step)}));
-["cardMethod","walletMethod"].forEach(id=>$(id).addEventListener("click",()=>{
-  selectedMethod = id==="cardMethod" ? "Card" : "Wallet";
-  document.querySelectorAll(".payment-method").forEach(b=>b.classList.remove("selected"));
-  $(id).classList.add("selected"); toast(`${selectedMethod} selected. Demo checkout still uses simulated payment.`);
-}));
-$("payNow").addEventListener("click",()=>{
-  $("receiptFile").textContent = selectedFile ? selectedFile.name : "document.pdf";
-  $("receiptCopies").textContent = $("copies").value;
-  $("receiptTotal").textContent = `₹${price().toFixed(2)}`;
-  showStep(4);
-  toast("Payment confirmed. The kiosk is preparing your print job.");
-});
-$("newJob").addEventListener("click",()=>{
+$("payNow").addEventListener("click", async () => {
+  const button = $("payNow");
+  button.disabled = true;
+  try {
+    const orderResponse = await fetch("/api/create-order", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ copies: Number($("copies").value), color: $("color").value, sides: $("sides").value })
+    });
+    const orderData = await orderResponse.json();
+    if (!orderResponse.ok) throw new Error(orderData.error || "Could not start checkout.");
+    const checkout = new Razorpay({
+      key: orderData.keyId, amount: orderData.amount, currency: orderData.currency,
+      name: "ASR Printer", description: "Xerox print job", order_id: orderData.orderId,
+      handler: async (response) => {
+        try {
+          const verifyResponse = await fetch("/api/verify-payment", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(response)
+          });
+          const result = await verifyResponse.json();
+          if (!verifyResponse.ok || !result.verified) throw new Error(result.error || "Payment verification failed.");
+          $("receiptFile").textContent = selectedFile ? selectedFile.name : "document.pdf";
+          $("receiptCopies").textContent = $("copies").value;
+          $("receiptTotal").textContent = `₹${price().toFixed(2)}`;
+          showStep(4);
+          toast("Payment verified. The kiosk can now process your print job.");
+        } catch (error) { toast(error.message); }
+        finally { button.disabled = false; }
+      },
+      modal: { ondismiss: () => { button.disabled = false; } },
+      theme: { color: "#073d2c" }
+    });
+    checkout.open();
+  } catch (error) {
+    toast(error.message);
+    button.disabled = false;
+  }
+});$("newJob").addEventListener("click",()=>{
   selectedFile=null;$("fileInput").value="";$("fileRow").classList.add("hidden");$("dropZone").classList.remove("hidden");
   $("continueUpload").disabled=true;$("copies").value=1;$("color").value="bw";$("sides").value="single";
   document.querySelectorAll(".payment-method").forEach(b=>b.classList.remove("selected"));

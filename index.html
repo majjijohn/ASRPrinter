@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073d2c">
+  <title>Smart Print ATM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Smart Print ATM home">
+      <span class="brand-mark">P</span><span>Smart<span class="brand-light">Print</span></span>
+    </a>
+    <div class="top-status"><span class="status-dot"></span><span id="viewLabel">Machine ready</span><a class="view-switch" id="viewSwitch" href="?customer=1">Preview customer phone</a></div>
+  </header>
+
+  <main class="app-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">SELF-SERVICE PRINTING</p>
+        <h1>Your documents.<br><span>Printed in minutes.</span></h1>
+        <p class="hero-sub">Scan the QR code with your phone to upload a document, choose print settings and pay. This kiosk will print your copy when the job is complete.</p>
+        <div class="hero-points"><span>✓ No app required</span><span>✓ Quick & easy</span><span>✓ Secure session</span></div>
+      </div>
+      <div class="machine-card">
+        <div class="machine-head"><span class="machine-light"></span><span>PRINT KIOSK · A01</span><span class="machine-menu">•••</span></div>
+        <div class="machine-screen">
+          <div class="screen-icon">▤</div>
+          <strong>Scan to start printing</strong>
+          <p>Use your phone camera to open the customer print page</p>
+          <div class="fake-qr" aria-label="Decorative QR code">
+            <span class="finder f1"></span><span class="finder f2"></span><span class="finder f3"></span>
+            <span class="qr-noise"></span>
+          </div>
+          <small>Demo session · A01-2847</small>
+        </div>
+        <div class="machine-slot"></div>
+        <div class="machine-foot">SMART PRINT ATM</div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div><p class="eyebrow">PRINT FROM YOUR PHONE</p><h2>Start your print job</h2></div>
+        <span class="step-indicator" id="stepIndicator">STEP 01 / 04</span>
+      </div>
+
+      <div class="step-tabs" aria-label="Printing steps">
+        <button class="step-tab active" data-step="1"><span>1</span> Upload</button>
+        <button class="step-tab" data-step="2"><span>2</span> Settings</button>
+        <button class="step-tab" data-step="3"><span>3</span> Payment</button>
+        <button class="step-tab" data-step="4"><span>4</span> Complete</button>
+      </div>
+
+      <section class="panel active" id="uploadPanel">
+        <div class="panel-title"><div><h3>Upload your document</h3><p>Select a file from your device to get started.</p></div><span class="round-icon">↑</span></div>
+        <label class="upload-zone" for="fileInput" id="dropZone">
+          <span class="upload-icon">↑</span>
+          <strong>Choose a file to upload</strong>
+          <span>or drag and drop it here</span>
+          <small>PDF, DOC, DOCX, JPG or PNG · Max 20 MB</small>
+          <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+        </label>
+        <div class="file-row hidden" id="fileRow"><span class="file-type">PDF</span><div class="file-info"><strong id="fileName">document.pdf</strong><small id="fileSize">0 KB</small></div><button class="remove-file" id="removeFile" aria-label="Remove file">×</button></div>
+        <div class="panel-actions"><span class="secure-note">▣ Your file is used for this print session.</span><button class="btn primary" id="continueUpload" disabled>Continue <span>→</span></button></div>
+      </section>
+
+      <section class="panel" id="settingsPanel">
+        <div class="panel-title"><div><h3>Print settings</h3><p>Choose how you want your document printed.</p></div><span class="round-icon">⚙</span></div>
+        <div class="settings-grid">
+          <div class="setting"><label for="paper">Paper size</label><select id="paper"><option value="A4">A4</option><option value="A3">A3</option><option value="Letter">Letter</option></select></div>
+          <div class="setting"><label for="color">Print type</label><select id="color"><option value="bw">Black & white</option><option value="color">Colour</option></select></div>
+          <div class="setting"><label for="sides">Print sides</label><select id="sides"><option value="single">Single-sided</option><option value="double">Double-sided</option></select></div>
+          <div class="setting"><label for="copies">Number of copies</label><div class="quantity"><button id="minusCopies">−</button><input id="copies" type="number" min="1" max="50" value="1"><button id="plusCopies">+</button></div></div>
+        </div>
+        <div class="price-preview"><span>Estimated total</span><strong id="settingsTotal">₹2.00</strong></div>
+        <div class="panel-actions"><button class="btn secondary" data-back="1">← Back</button><button class="btn primary" id="continueSettings">Continue to payment <span>→</span></button></div>
+      </section>
+
+      <section class="panel" id="paymentPanel">
+        <div class="checkout-card">
+          <div class="checkout-header"><button class="back-arrow" data-back="2" aria-label="Back">‹</button><h3>Checkout Page</h3><span class="profile-icon">●</span></div>
+          <h4>Payment Options</h4>
+          <p class="payment-label">UPI QR</p>
+          <div class="upi-box">
+            <div class="payment-qr" aria-label="Demo payment QR code"><span class="finder f1"></span><span class="finder f2"></span><span class="finder f3"></span><span class="qr-noise"></span></div>
+            <div class="upi-copy"><strong>Scan the QR using any<br>UPI App</strong><div class="upi-logos"><span class="gpay">G</span><span class="phonepe">पे</span><span class="paytm">pay</span><span class="cred">CRED</span><span class="pop">POP</span></div><span class="offer-pill">5 Offers</span></div>
+          </div>
+          <div class="payment-total"><span>Amount to pay</span><strong id="paymentTotal">₹2.00</strong></div>
+          <h4 class="recommended">Recommended</h4>
+          <button class="payment-method" id="cardMethod"><span class="method-icon card-icon">▰</span> Debit / Credit Card <span class="chevron">›</span></button>
+          <button class="payment-method" id="walletMethod"><span class="method-icon wallet-icon">▣</span> Wallet <span class="chevron">›</span></button>
+          <p class="demo-warning">Demo only: no real payment will be collected.</p>
+          <button class="btn primary pay-button" id="payNow">Simulate successful payment <span>→</span></button>
+        </div>
+        <div class="panel-actions"><button class="btn secondary" data-back="2">← Back to settings</button></div>
+      </section>
+
+      <section class="panel" id="completePanel">
+        <div class="success-state"><div class="success-mark">✓</div><p class="eyebrow">PAYMENT CONFIRMED · DEMO</p><h3>Your print job is being printed</h3><p>Payment is confirmed. The kiosk has received your job and is preparing your Xerox copy. Please collect it from the machine.</p><div class="receipt"><div><span>File</span><strong id="receiptFile">document.pdf</strong></div><div><span>Copies</span><strong id="receiptCopies">1</strong></div><div><span>Print total</span><strong id="receiptTotal">₹2.00</strong></div><div><span>Job reference</span><strong>SP-A01-2847</strong></div></div><button class="btn primary" id="newJob">Start a new print job <span>→</span></button></div>
+      </section>
+    </section>
+    <footer><span>© 2026 Smart Print ATM</span><span>Simple · Secure · Self-service</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

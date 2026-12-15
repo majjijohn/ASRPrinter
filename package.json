@@ -2,7 +2,7 @@
   "name": "smart-print-atm",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "start": "node server.js", "dev": "npx vercel dev" },
+  "scripts": { "start": "node local-server.js", "dev": "npx vercel dev" },
   "dependencies": {
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
